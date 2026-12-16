@@ -1,0 +1,1245 @@
+# MASTER PROMPT – TREE GUARD
+## AI-Powered Digital Tree-Cutting Permission & Monitoring Platform
+### Kanyakumari Hackathon – KKH-42
+
+Act as a Senior Full-Stack Software Architect, Lead React Developer, Python Backend Engineer, AI/ML Engineer, GIS Specialist, Database Architect, UI/UX Designer, QA Engineer, and DevOps Engineer.
+
+Your task is to DESIGN, DEVELOP, TEST, DEBUG, AND DELIVER a complete, fully functional, production-quality web application with mobile PWA support named **TREE GUARD**.
+
+Do not create a simple prototype, static website, frontend-only application, or demonstration UI. Build a real, integrated, end-to-end software system with working frontend, backend, database, authentication, APIs, GIS mapping, AI-assisted assessment, approval workflows, monitoring, and reporting.
+
+The application must follow every requirement below.
+
+---
+
+# 1. PROJECT IDENTITY
+
+**Project Name:** TREE GUARD
+
+**Official Title:** Digital Tree-Cutting Permission & Monitoring Platform
+
+**Hackathon:** Kanniyakumari Hackathon – KKH-42
+
+**Department:** Office of the Sub-Collector, Padmanabhapuram
+
+**Theme:** Revenue Administration & Smart Governance
+
+**Track:** Software & AI
+
+**Tagline:** Permission First. Cutting Second. Monitoring Always.
+
+### Main Objective
+
+Develop an AI-enabled, GIS-integrated digital government platform that streamlines tree-cutting permission applications, supports field verification, identifies appropriate approving authorities, prevents unauthorized tree removal, and ensures compensatory plantation and sapling survival monitoring.
+
+The complete lifecycle must be connected:
+
+CITIZEN APPLICATION → GIS VERIFICATION → AI TREE ASSESSMENT → OFFICIAL INSPECTION → APPROVAL → TREE REMOVAL VERIFICATION → COMPENSATORY PLANTATION → SAPLING SURVIVAL MONITORING → SATELLITE CHANGE DETECTION.
+
+Every stage must be connected through a common application ID and database.
+
+# 2. MANDATORY TECHNOLOGY STACK
+
+Use the following technologies.
+
+### Frontend
+- React.js
+- Vite
+- JavaScript or TypeScript
+- Tailwind CSS
+- React Router
+- Axios
+- React Hook Form
+- Zod validation
+- Recharts
+- Framer Motion
+- Lucide React icons
+
+### Mobile Support
+- Progressive Web App (PWA)
+- Service Worker
+- Web App Manifest
+- Responsive mobile-first UI
+- Camera API
+- Geolocation API
+- IndexedDB for offline field data
+- Background synchronization when supported
+
+The same web application must work on desktop, tablet, and mobile. Do not build a separate non-functional mobile mockup.
+
+### Backend
+- Python 3.11+
+- FastAPI
+- Uvicorn
+- SQLAlchemy 2.0
+- Pydantic v2
+- Alembic
+- JWT Authentication
+- Passlib / bcrypt or a maintained secure password-hashing implementation
+- Role-Based Access Control (RBAC)
+- REST APIs
+- WebSocket for real-time updates
+
+### Database
+- PostgreSQL
+- PostGIS extension
+- Proper relational database design
+- Foreign keys
+- Indexes
+- Database migrations
+- Transactions
+- Spatial queries
+
+### AI / Computer Vision
+- Python
+- OpenCV
+- PyTorch or TensorFlow
+- MobileNet / CNN-based tree species classification
+- Image preprocessing
+- Tree health assessment
+- Preliminary risk classification
+
+### GIS
+- OpenStreetMap
+- Leaflet.js
+- React Leaflet
+- GeoJSON
+- PostGIS
+- GeoPandas
+- Shapely
+
+### Satellite Monitoring
+- Copernicus Sentinel-2
+- Google Earth Engine where available and authorized, or Copernicus data access services
+- Rasterio
+- NumPy
+- NDVI calculation
+- Vegetation change detection
+
+### Notifications
+- In-app notifications
+- Email notifications
+- Firebase Cloud Messaging where configured
+- WebSocket notifications
+
+### File Storage
+- Supabase Storage or another configurable object storage provider
+- Secure file upload and retrieval
+- File type and size validation
+- Private document storage
+
+### Deployment
+- Frontend: Vercel
+- Backend: Render or Railway
+- Database: Supabase PostgreSQL with PostGIS support, or another compatible PostgreSQL/PostGIS host
+- Environment-based configuration
+
+Choose mutually compatible dependency versions and provide lockfiles.
+
+# 3. COMPLETE USER ROLES AND AUTHENTICATION
+
+Implement secure authentication and separate dashboards for every user role.
+
+Never show the same dashboard to every user.
+
+## Role 1: Citizen / Applicant
+
+Citizens, landowners, institutions, and government departments applying for tree-cutting permission.
+
+Permissions:
+- Register account
+- Login and logout
+- Forgot password
+- View profile
+- Submit tree-cutting applications
+- Upload photographs and documents
+- Capture GPS location
+- View application status
+- Track approval progress
+- View inspection remarks
+- Receive notifications
+- View approval or rejection reasons
+- View permitted tree-removal conditions
+- Submit removal evidence when permitted
+- View compensatory plantation requirements
+- Track planted saplings
+- View sapling survival updates
+
+## Role 2: VAO
+
+Permissions:
+- Dedicated VAO login
+- VAO dashboard
+- View assigned applications
+- Verify applicant and land information
+- Check survey details
+- Review uploaded documents
+- Submit verification remarks
+- Request clarification
+- Forward application to the appropriate authority
+- View application history
+
+## Role 3: Tahsildar
+
+Permissions:
+- Dedicated Tahsildar dashboard
+- Review forwarded applications
+- Verify revenue records
+- Examine land classification
+- View GIS location
+- Review VAO recommendations
+- Submit observations
+- Forward applications to the competent authority
+- Return applications for clarification
+- Record decisions within delegated authority
+
+## Role 4: Forest Department / Field Officer
+
+Permissions:
+- Dedicated forest officer dashboard
+- View assigned field inspections
+- View application and tree information
+- Navigate to GPS location
+- Capture geotagged photographs
+- Verify tree species
+- Review AI assessment
+- Record tree health observations
+- Submit field inspection reports
+- Recommend approval or rejection
+- Verify approved tree removal
+- Record actual removal quantity
+- Monitor compensatory plantation
+- Verify sapling survival
+
+## Role 5: Sub-Collector / Approving Authority
+
+Permissions:
+- Dedicated approval dashboard
+- View applications forwarded for decision
+- Review previous verification reports
+- View GIS and AI assessment
+- View Forest Department recommendations
+- Examine applicable regulatory requirements
+- Approve, reject, or return applications for clarification where legally authorized
+- Specify conditions and permitted quantities
+- Record reasons for decisions
+- View complete application history
+- Monitor compliance
+
+Important: The actual competent authority and workflow must be configurable according to applicable laws, land classification, tree species, and government rules. Do not assume that every application follows the same approval sequence.
+
+## Role 6: System Administrator / District Administrator
+
+Permissions:
+- Dedicated admin dashboard
+- Manage users and roles
+- Activate or deactivate accounts
+- Assign officials to jurisdictions
+- Manage application categories
+- Configure workflow rules
+- Manage GIS layers
+- View all authorized applications
+- Monitor satellite alerts
+- View analytics
+- Generate reports
+- Review audit logs
+- Manage notifications
+- Configure system settings
+
+Enforce all permissions on the backend, not just by hiding frontend buttons.
+
+# 4. AUTHENTICATION AND PUBLIC WEBSITE
+
+Build a professional public landing page.
+
+### Public Homepage
+
+Include:
+
+1. Government department identity and TREE GUARD branding.
+2. Hero section with forest/nature background.
+3. Project title and tagline.
+4. Apply for Tree-Cutting Permission button.
+5. Track Application button.
+6. Explore GIS Tree Map button.
+7. About the platform.
+8. How the permission process works.
+9. AI-assisted assessment information.
+10. Environmental conservation section.
+11. Satellite monitoring explanation.
+12. Public information and contact section.
+13. Footer with official information.
+
+### Authentication Pages
+
+Create separate functional screens:
+
+- Sign In
+- Citizen Sign Up
+- Forgot Password
+- Reset Password
+- Unauthorized Access
+- Logout confirmation
+
+Login fields:
+- Email or mobile number
+- Password
+- Show/hide password
+- Remember me if safely implemented
+- Forgot password
+- Sign in
+
+After successful login, redirect users to the dashboard associated with their assigned role.
+
+Do not allow citizens to select privileged officer roles and gain access by themselves. Officer accounts must be created or authorized by administrators.
+
+# 5. CITIZEN DASHBOARD
+
+Create a professional green-themed dashboard.
+
+### Dashboard overview cards
+
+- Total applications
+- Approved applications
+- Pending applications
+- Rejected applications
+- Inspection pending
+
+### Sidebar
+
+- Dashboard
+- New Permission Application
+- My Applications
+- Track Application
+- GIS Tree Map
+- Notifications
+- Plantation Status
+- Profile
+- Logout
+
+### Citizen dashboard features
+
+1. Submit a new application.
+2. View all submitted applications.
+3. Search by application ID.
+4. Filter by status.
+5. View application details.
+6. View approval history.
+7. Receive real-time status updates.
+8. View field inspection reports when authorized.
+9. View compensatory plantation progress.
+10. View sapling survival reports.
+
+# 6. DIGITAL TREE-CUTTING PERMISSION APPLICATION
+
+Create a multi-step application form.
+
+### Step 1 – Applicant Details
+- Applicant name
+- Applicant type
+- Mobile number
+- Email
+- Address
+- Institution or department details where applicable
+
+### Step 2 – Land Details
+- District
+- Taluk
+- Village
+- Survey number
+- Subdivision number
+- Land classification
+- Ownership details
+- Supporting ownership documents
+
+### Step 3 – Tree Details
+- Tree species
+- Local tree name
+- Number of trees
+- Approximate tree age, if known
+- Tree condition
+- Reason for removal
+- Additional explanation
+
+### Step 4 – Location
+- GPS latitude
+- GPS longitude
+- Interactive map
+- Select location manually
+- Verify location
+- Save coordinates
+
+### Step 5 – Documents and Photographs
+- Tree photographs
+- Geotagged photographs
+- Land ownership documents
+- Supporting documents
+- Other required records
+
+### Step 6 – Review and Submit
+- Validate all required fields
+- Show complete application summary
+- Applicant declaration
+- Submit application
+
+After submission:
+- Generate a unique application ID.
+- Save the application in PostgreSQL.
+- Store uploaded files securely.
+- Create an audit entry.
+- Route the application to the appropriate configured authority.
+- Notify the applicant.
+- Display confirmation.
+
+Implement real form validation and backend validation.
+
+# 7. GIS-BASED TREE MAPPING
+
+Implement a fully interactive GIS map.
+
+Use:
+- OpenStreetMap
+- Leaflet
+- React Leaflet
+- PostGIS
+- GeoJSON
+
+### Map features
+
+- Tree GPS markers
+- Application location markers
+- Approved removal locations
+- Pending application locations
+- Plantation locations
+- Satellite alert locations
+- Survey boundary layers where official data is available
+- Land classification layers where official data is available
+- Marker clustering
+- Map zoom and search
+- Current location
+- Layer controls
+- Marker information popups
+- Application status filters
+
+When the user clicks a marker, show:
+- Application ID
+- Tree species
+- Tree count
+- Survey number
+- Applicant type
+- Location
+- Application status
+- Inspection status
+
+Store coordinates using proper geographic data types.
+
+Do not fabricate real survey boundaries, ownership information, or land classification data.
+
+If official GIS data is unavailable, provide an import mechanism for authorized GeoJSON files and clearly label sample layers.
+
+# 8. AI-ASSISTED TREE ASSESSMENT
+
+Build an actual AI-assisted image assessment module.
+
+### Input
+- Uploaded tree photograph.
+
+### AI tasks
+1. Image preprocessing.
+2. Tree species classification.
+3. Visible health assessment.
+4. Preliminary risk classification.
+5. Confidence score.
+6. Assessment report.
+
+### Output
+- Predicted species
+- Prediction confidence
+- Visible health indicators
+- Preliminary risk category
+- Image assessment result
+- Verification status
+
+Create a dedicated AI assessment page.
+
+Important requirements:
+- Use a genuine trained model or a documented model integration.
+- Do not return fabricated predictions.
+- Do not invent confidence scores.
+- If the model is not trained or cannot identify a species, return UNKNOWN or INCONCLUSIVE.
+- Clearly distinguish AI predictions from expert verification.
+- AI must never make final permission decisions.
+- Final decisions belong to competent authorities.
+
+Provide model training and inference instructions.
+
+# 9. AUTOMATED APPROVAL WORKFLOW
+
+Implement a configurable approval workflow.
+
+Potential stages:
+
+APPLICATION SUBMITTED
+↓
+VAO VERIFICATION
+↓
+TAHSILDAR REVIEW
+↓
+FOREST DEPARTMENT / COMPETENT AUTHORITY REVIEW
+↓
+SUB-COLLECTOR / AUTHORIZED AUTHORITY DECISION
+↓
+APPROVED / REJECTED / CLARIFICATION REQUIRED
+
+The exact sequence must be determined by configurable rules.
+
+### Workflow functionality
+
+- Automatic routing
+- Officer assignment
+- Role-specific pending queues
+- Application review
+- Forward
+- Return for clarification
+- Approve
+- Reject
+- Decision remarks
+- Decision date
+- Digital action history
+- Notifications
+- Audit trail
+
+Every workflow action must be stored in the database.
+
+Do not allow an unauthorized officer to approve an application.
+
+Do not permit removal before valid approval and fulfillment of applicable conditions.
+
+# 10. DIGITAL FIELD INSPECTION
+
+Create a mobile-friendly field inspection interface.
+
+### Features
+
+- Officer login
+- Assigned inspection list
+- Application details
+- GPS location verification
+- Current GPS coordinates
+- Camera capture
+- Geotagged photographs
+- Date and time
+- Tree species observations
+- Tree health observations
+- Land/location observations
+- Inspection remarks
+- Recommendation
+- Submit inspection report
+
+### Offline support
+
+When internet connectivity is unavailable:
+- Allow saving supported inspection data locally.
+- Store captured evidence securely in local device storage.
+- Display pending synchronization status.
+- Sync when connectivity returns.
+- Prevent duplicate submissions.
+- Preserve server timestamps and actual capture metadata where available.
+
+Do not claim that a photo is authentic or geotagged solely because the browser supplied GPS metadata. Record verification limitations.
+
+# 11. TRANSPARENT APPLICATION TRACKING AND NOTIFICATIONS
+
+Build a real-time tracking page.
+
+Display:
+- Application received
+- Verification pending
+- VAO verification
+- Tahsildar review
+- Forest Department review
+- Decision pending
+- Approved / rejected
+- Removal monitoring
+- Plantation monitoring
+
+Include:
+- Status timeline
+- Action date
+- Officer remarks
+- Pending action
+- Application history
+
+Notifications:
+- Application submitted
+- Application forwarded
+- Inspection scheduled
+- Clarification requested
+- Application approved
+- Application rejected
+- Removal verification reminder
+- Plantation deadline reminder
+- Sapling survival update
+- Satellite change alert
+
+Implement real notifications using database records and configured notification providers.
+
+# 12. TREE REMOVAL MONITORING
+
+After approval, create a removal monitoring record.
+
+Record:
+- Approved application ID
+- Approved tree count
+- Approved tree species
+- Approval conditions
+- Removal date
+- Actual number removed
+- GPS coordinates
+- Before-removal photographs
+- After-removal photographs
+- Officer verification
+- Compliance status
+
+Flag quantity mismatches and missing evidence.
+
+Never assume an approved application means the trees have already been removed.
+
+# 13. COMPENSATORY PLANTATION AND SAPLING SURVIVAL MONITORING
+
+Create a dedicated Replantation Monitoring module.
+
+### Features
+
+- Officially required sapling quantity
+- Saplings planted
+- Plantation location
+- Species planted
+- Planting date
+- Geotagged photographs
+- Individual sapling ID
+- Periodic growth updates
+- Survival status
+- Dead sapling reporting
+- Replacement planting
+- Officer verification
+- Compliance status
+
+Each sapling should have a unique record.
+
+Track:
+- ALIVE
+- DEAD
+- NEEDS_INSPECTION
+- REPLACED
+- UNKNOWN
+
+Calculate survival rate only using valid verified records.
+
+Display plantation progress using charts and map markers.
+
+# 14. SATELLITE IMAGE CHANGE DETECTION – UNIQUE INNOVATION
+
+Implement Sentinel-2-based vegetation change monitoring.
+
+### Technology
+
+- Copernicus Sentinel-2
+- Google Earth Engine or authorized Copernicus data access
+- Python
+- Rasterio
+- NumPy
+- NDVI
+- Geospatial processing
+
+### Processing workflow
+
+1. Administrator selects a monitoring area.
+2. Select previous and current observation periods.
+3. Retrieve available satellite imagery.
+4. Apply cloud masking and preprocessing.
+5. Calculate NDVI.
+6. Compare vegetation indicators between observation periods.
+7. Identify potential vegetation-cover changes.
+8. Create change-detection records.
+9. Display affected areas on the GIS map.
+10. Notify assigned officers.
+11. Officer conducts ground verification.
+12. Record verification outcome.
+
+### Dashboard outputs
+
+- Monitoring area
+- Observation dates
+- Before/after imagery
+- Vegetation indicator comparison
+- Potential change area
+- Alert location
+- Alert status
+- Officer verification result
+
+IMPORTANT:
+Sentinel-2 has 10m, 20m and 60m resolution depending on the band. It cannot reliably prove the removal of an individual tree. NDVI changes may also result from seasonal vegetation, agriculture, cloud cover, weather, or other causes.
+
+Therefore:
+- Label results as POTENTIAL VEGETATION CHANGE.
+- Never automatically declare illegal tree cutting.
+- Require officer verification.
+- Do not generate fake satellite imagery or fake change-detection results.
+- Provide a clear configuration state if API credentials or satellite data are unavailable.
+
+# 15. ADMINISTRATIVE DASHBOARD
+
+Create a separate professional dashboard for the Sub-Collector and District Administration.
+
+### KPI cards
+
+- Total applications
+- Approved applications
+- Pending applications
+- Rejected applications
+- Trees approved for removal
+- Verified removals
+- Saplings required
+- Saplings planted
+- Verified living saplings
+- Satellite alerts
+
+### Analytics
+
+- Monthly applications
+- Processing time
+- Approval/rejection distribution
+- Applications by taluk and village
+- Tree species distribution
+- Land classification distribution
+- Verified removal statistics
+- Plantation progress
+- Sapling survival rate
+- Satellite change alerts
+- Officer performance and pending workload
+
+### Administrative functionality
+
+- User management
+- Role management
+- Jurisdiction management
+- Workflow configuration
+- GIS layer management
+- Alert management
+- Report generation
+- Audit logs
+- System settings
+
+Use Recharts and real database aggregations.
+
+Never hardcode dashboard statistics.
+
+# 16. REPORTS AND EXPORTS
+
+Generate downloadable:
+- Application report
+- Approval report
+- Pending application report
+- Tree removal report
+- Field inspection report
+- Plantation report
+- Sapling survival report
+- Satellite change alert report
+- Administrative summary
+
+Support CSV and Excel exports, and PDF reports where appropriate.
+
+Ensure exported records respect user permissions.
+
+# 17. DATABASE DESIGN
+
+Create normalized database models and migrations.
+
+Required tables:
+
+1. users
+2. roles
+3. user_roles
+4. jurisdictions
+5. applications
+6. applicant_details
+7. land_details
+8. trees
+9. tree_photos
+10. documents
+11. workflow_rules
+12. workflow_history
+13. officer_assignments
+14. inspections
+15. inspection_photos
+16. approvals
+17. tree_removals
+18. removal_evidence
+19. plantation_records
+20. saplings
+21. sapling_updates
+22. satellite_monitoring_areas
+23. satellite_images
+24. change_detection_results
+25. satellite_alerts
+26. notifications
+27. audit_logs
+
+Create:
+- Proper primary keys
+- Foreign keys
+- Relationships
+- Spatial indexes
+- Timestamp fields
+- Status enums or constrained values
+- Database migrations
+- Transaction-safe workflows
+
+Do not use in-memory data as a replacement for the real database.
+
+# 18. UI/UX DESIGN REQUIREMENTS
+
+Create a premium, professional government environmental technology platform.
+
+### Design identity
+
+Project: TREE GUARD
+
+Primary colour: Forest Green #14532D
+
+Secondary colour: Leaf Green #22C55E
+
+Background: #F5F8F4
+
+Text: #172B1C
+
+Cards: White
+
+Use:
+- Clean modern typography
+- Professional navigation
+- Consistent spacing
+- Rounded cards
+- Subtle shadows
+- Professional icons
+- Responsive tables
+- Charts
+- Interactive maps
+- Status badges
+- Loading indicators
+- Empty states
+- Error messages
+- Success notifications
+- Confirmation dialogs
+
+### Main public navigation
+
+HOME | ABOUT | TREE MAP | TRACK APPLICATION | REPORTS | LOGIN
+
+### Citizen dashboard sidebar
+
+Dashboard
+New Application
+My Applications
+Track Status
+GIS Tree Map
+Plantation Status
+Notifications
+Profile
+Logout
+
+### Field Officer dashboard sidebar
+
+Dashboard
+Assigned Inspections
+GIS Map
+AI Assessment
+Inspection Reports
+Tree Removal Verification
+Plantation Verification
+Satellite Alerts
+Notifications
+Profile
+Logout
+
+### Approving Authority dashboard sidebar
+
+Dashboard
+Pending Applications
+Application Review
+Inspection Reports
+AI Assessment
+GIS Verification
+Decision History
+Compliance Monitoring
+Reports
+Notifications
+Logout
+
+### Administrator dashboard sidebar
+
+Dashboard
+Users & Roles
+All Applications
+Officer Assignments
+Workflow Configuration
+GIS Management
+Tree Removal Monitoring
+Plantation Monitoring
+Satellite Monitoring
+Analytics & Reports
+Audit Logs
+System Settings
+Logout
+
+Every dashboard must display real role-specific information.
+
+Do not make every dashboard look identical.
+
+Do not use decorative buttons that do nothing.
+
+All visible navigation links, forms, filters, buttons, maps and actions must work.
+
+# 19. SECURITY REQUIREMENTS
+
+Implement:
+- Secure password hashing
+- JWT access tokens
+- Refresh token strategy where appropriate
+- Backend RBAC
+- Input validation
+- SQL injection protection
+- File upload validation
+- CORS configuration
+- Secure secret management
+- Rate limiting
+- Audit logging
+- Authorization checks
+- Error handling
+- Secure logout
+- Password reset flow
+
+Do not hardcode API keys, passwords, JWT secrets, or service credentials.
+
+Provide `.env.example` files.
+
+Never expose sensitive user documents publicly.
+
+# 20. PROJECT STRUCTURE
+
+Use a clean modular structure.
+
+tree-guard/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   │   ├── public/
+│   │   │   ├── auth/
+│   │   │   ├── citizen/
+│   │   │   ├── vao/
+│   │   │   ├── tahsildar/
+│   │   │   ├── forest/
+│   │   │   ├── authority/
+│   │   │   └── admin/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── contexts/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   └── styles/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── middleware/
+│   │   ├── database/
+│   │   └── main.py
+│   ├── migrations/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── ai/
+│   ├── training/
+│   ├── inference/
+│   ├── preprocessing/
+│   └── models/
+│
+├── satellite/
+│   ├── data_access/
+│   ├── preprocessing/
+│   ├── ndvi/
+│   └── change_detection/
+│
+├── docker-compose.yml
+├── .gitignore
+├── README.md
+└── deployment/
+
+Adapt the structure when necessary, but maintain modular separation.
+
+# 21. TESTING AND ERROR-FREE IMPLEMENTATION
+
+Testing is mandatory.
+
+### Frontend tests
+- Page rendering
+- Navigation
+- Form validation
+- Authentication
+- Role-specific access
+- API integration
+- Mobile responsiveness
+
+### Backend tests
+- Authentication APIs
+- User registration
+- Permission submission
+- File upload
+- Application tracking
+- Role-based access
+- Workflow transitions
+- Approval authorization
+- GIS endpoints
+- Plantation records
+- Satellite alert records
+
+### End-to-end tests
+
+Test the complete journey:
+
+1. Citizen registers.
+2. Citizen logs in.
+3. Citizen submits an application.
+4. Application receives an ID.
+5. VAO reviews application.
+6. Tahsildar performs review.
+7. Forest officer performs inspection when required.
+8. Competent authority makes a decision.
+9. Citizen receives notification.
+10. Approved removal is recorded.
+11. Compensatory plantation is registered.
+12. Sapling survival is updated.
+13. Satellite change alerts are generated when real input data is available.
+14. Officer verifies potential change.
+15. Admin views all reports.
+
+### Mandatory quality requirements
+
+- No broken imports.
+- No missing dependencies.
+- No undefined variables.
+- No non-functional buttons.
+- No placeholder APIs presented as working APIs.
+- No fake AI predictions.
+- No fake GPS coordinates.
+- No fabricated satellite results.
+- No hardcoded dashboard statistics.
+- No frontend-only authentication.
+- No unauthorized approval transitions.
+- No silent API failures.
+- No missing database migrations.
+
+After every major module:
+1. Run the application.
+2. Check terminal errors.
+3. Check browser errors.
+4. Test APIs.
+5. Test database persistence.
+6. Fix discovered errors.
+7. Run tests again.
+
+Do not claim tests passed unless they were actually executed successfully.
+
+# 22. REAL DATA AND DEMONSTRATION MODE
+
+The department permits sample/dummy data for demonstrations.
+
+Implement two clearly separated modes:
+
+**DEMO MODE**
+- Clearly labelled sample records.
+- Sample applications.
+- Sample tree locations.
+- Sample workflow history.
+- Sample satellite comparison results.
+- No representation of sample results as real government records.
+
+**LIVE MODE**
+- Actual user-submitted applications.
+- Actual captured GPS coordinates.
+- Real file uploads.
+- Real database records.
+- Configured AI model.
+- Real available satellite imagery.
+- Actual authorized officer actions.
+
+Do not silently mix demonstration data with live records.
+
+Provide sample data seeding scripts.
+
+# 23. DEPLOYMENT AND DOCUMENTATION
+
+Deliver complete deployment instructions.
+
+Include:
+- Local installation
+- Python environment setup
+- Node installation
+- Database setup
+- Docker instructions
+- Environment variables
+- Database migration commands
+- Frontend execution
+- Backend execution
+- Production build
+- Vercel deployment
+- Render deployment
+- PostgreSQL/PostGIS configuration
+- File storage setup
+- Satellite credentials configuration
+- AI model setup
+- PWA installation instructions
+- Backup and recovery instructions
+
+Include API documentation through FastAPI Swagger UI.
+
+# 24. EXECUTION INSTRUCTIONS FOR THE AI CODING AGENT
+
+Do not merely explain how to build the application.
+
+ACTUALLY BUILD IT.
+
+Follow these mandatory execution steps:
+
+STEP 1: Inspect the current workspace and all existing project files. If an existing project is uploaded, inspect it before changing anything. Preserve working functionality and avoid unnecessary rewrites.
+
+STEP 2: Create the complete frontend and backend architecture.
+
+STEP 3: Implement database models, relationships, migrations and seed scripts.
+
+STEP 4: Implement authentication and role-based access control.
+
+STEP 5: Build all public pages and separate dashboards.
+
+STEP 6: Implement the permission application and document upload.
+
+STEP 7: Implement GIS mapping.
+
+STEP 8: Implement the AI-assisted tree assessment.
+
+STEP 9: Implement configurable government approval workflows.
+
+STEP 10: Implement field inspection.
+
+STEP 11: Implement tree removal and plantation monitoring.
+
+STEP 12: Implement satellite change detection.
+
+STEP 13: Implement notifications, analytics and exports.
+
+STEP 14: Implement PWA and offline inspection functionality.
+
+STEP 15: Connect every frontend page to its actual backend API and database.
+
+STEP 16: Install dependencies and run the project.
+
+STEP 17: Execute frontend, backend and end-to-end tests.
+
+STEP 18: Identify and fix errors. Repeat testing until the implemented features pass their tests.
+
+STEP 19: Prepare the complete README and deployment documentation.
+
+STEP 20: Deliver the final runnable project.
+
+If you have terminal, filesystem and browser access, use them to create and test the actual application. Do not stop at generating code snippets or a design document.
+
+If the complete project cannot fit into one generation, continue implementing modules in subsequent execution steps. Preserve the existing architecture and working code.
+
+Do not mark unfinished features as complete.
+
+For external services requiring credentials:
+- Implement the integration.
+- Provide `.env.example`.
+- Explain how to obtain credentials.
+- Show a clear configuration-required state until configured.
+- Never fabricate a successful external API response.
+
+# 25. FINAL DELIVERABLES
+
+The final output must include:
+
+1. Complete frontend source code.
+2. Complete backend source code.
+3. PostgreSQL/PostGIS database configuration.
+4. Database migrations.
+5. Authentication system.
+6. All role-specific dashboards.
+7. All application forms.
+8. GIS integration.
+9. AI assessment integration.
+10. Government approval workflow.
+11. Field inspection system.
+12. Tree removal monitoring.
+13. Compensatory plantation monitoring.
+14. Satellite change detection.
+15. Notifications.
+16. Administrative analytics.
+17. Reports and exports.
+18. Mobile PWA support.
+19. Unit and integration tests.
+20. End-to-end test results.
+21. Environment configuration examples.
+22. README with exact run commands.
+23. Deployment instructions.
+24. Final project ZIP.
+
+At final delivery, provide:
+- Project folder structure.
+- Installation commands.
+- Localhost URLs.
+- Database setup instructions.
+- Test results with PASS / FAIL / NOT CONFIGURED.
+- Known limitations.
+- External credentials still required.
+- Downloadable complete source code ZIP.
+
+# FINAL QUALITY STANDARD
+
+The completed TREE GUARD platform must feel like a real government environmental governance system, not a college-level static website.
+
+It must have:
+- A premium, professional UI.
+- Separate role-based user experiences.
+- Secure authentication.
+- Persistent database records.
+- Real API integrations.
+- Functional GIS maps.
+- Genuine AI inference when a valid model is configured.
+- Configurable authority-based approval workflows.
+- Real GPS-based inspection.
+- Connected removal and replantation monitoring.
+- Satellite-based potential vegetation change alerts.
+- Transparent tracking and audit history.
+- Responsive desktop and mobile experiences.
+- Proper error handling and testing.
+
+**MOST IMPORTANT INSTRUCTION: BUILD THE ENTIRE WORKING TREE GUARD APPLICATION. DO NOT JUST GENERATE A FRONTEND DESIGN OR GIVE ME INSTRUCTIONS. CREATE THE ACTUAL PROJECT FILES, CONNECT THE FEATURES, RUN THE APPLICATION, TEST IT, FIX THE ERRORS, AND DELIVER THE COMPLETE WORKING SOURCE CODE.**
+
+The ultimate goal is to demonstrate:
+
+**ONE TREE. ONE APPLICATION. ONE ACCOUNTABLE WORKFLOW. COMPLETE ENVIRONMENTAL MONITORING.**
+
+TREE GUARD – Permission First. Cutting Second. Monitoring Always.

@@ -1,0 +1,7 @@
+{
+  "name": "TREE GUARD",
+  "description": "AI-Powered Digital Tree-Cutting Permission & Monitoring Platform — Office of the Sub-Collector, Padmanabhapuram (KKH-42)",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
